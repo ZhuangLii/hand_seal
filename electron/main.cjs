@@ -141,6 +141,7 @@ async function createMainWindow() {
     mainWindow = null;
   });
 
+  mainWindow.maximize();
   await mainWindow.loadURL(`http://127.0.0.1:${started.port}/`);
 }
 

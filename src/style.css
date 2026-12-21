@@ -607,6 +607,13 @@ kbd {
   z-index: 40;
 }
 
+/* Prevent top-right controls from colliding with centered 3/7-seal HUD on 1280px–1760px laptop screens */
+@media (max-width: 1760px) {
+  #seal-track-hud {
+    top: 58px;
+  }
+}
+
 /* Responsive adjustments for medium/narrow viewports (~960px–1300px) */
 @media (max-width: 1280px) {
   #seal-track-hud {
