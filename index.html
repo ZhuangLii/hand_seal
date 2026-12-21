@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>忍法帖 · 结印之阵 — 火影手势忍术</title>
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+    <div id="impact-flash"></div>
+    <div id="speed-lines"></div>
+
+    <!-- Top-Center Guided Jutsu Seal Track -->
+    <div id="seal-track-hud" class="hidden">
+      <div class="track-header">
+        <span id="track-element-badge" class="element-badge fire">火遁</span>
+        <span id="track-jutsu-name">火遁 · 豪火球之术</span>
+        <span id="track-jutsu-sub">Katon: Gōkakyū no Jutsu</span>
+      </div>
+      <div id="track-steps"></div>
+      <div id="next-seal-tip">下一个印：巳印 — 双手十指紧扣合拢成拳</div>
+      <div id="buffer-row">
+        <span class="buffer-label">已结印记：</span>
+        <div id="seal-buffer"></div>
+        <button id="clear-buffer-btn" class="mini-btn" title="合掌 / 清空当前印记 (Backspace)">合掌清空</button>
+      </div>
+    </div>
+
+    <!-- Center Dramatic Jutsu Callout -->
+    <div id="jutsu-callout" class="hidden">
+      <div id="callout-sub">KATON · FIRE STYLE</div>
+      <div id="callout-title">火遁 · 豪火球之术</div>
+    </div>
+
+    <!-- Top-Right Controls -->
+    <div id="top-controls" class="hidden">
+      <div class="control-pill" id="mode-toggle">
+        <button data-mode="quick" class="active" title="每个忍术只需3个核心印">疾速三印</button>
+        <button data-mode="standard" title="还原原作多印连续结印">标准结印</button>
+      </div>
+      <button id="guide-toggle-btn" class="pill-btn active" title="显示/隐藏十四印图鉴与快捷输入 (G)">结印图鉴 [G]</button>
+      <button id="view-toggle-btn" class="pill-btn active" title="切换第三视角鸣人 / 第一视角 (V) · 右键拖拽可360°环绕观看">👤 第三视角 [V]</button>
+      <button id="atmosphere-btn" class="pill-btn active" title="切换月夜冷暖光影 / 晴日山谷 (N)">🌙 月夜</button>
+      <button id="reset-targets-btn" class="pill-btn" title="复原修行木桩 (R)">复原木桩 [R]</button>
+      <button id="mute-btn" class="icon-btn" title="开关音效">🔊</button>
+    </div>
+
+    <!-- Right-Side 14-Seal Reference & Manual Click Pad -->
+    <aside id="seal-drawer" class="hidden">
+      <div class="drawer-header">
+        <span>十二地支结印图鉴（点击或按键可手动结印）</span>
+      </div>
+      <div id="seal-grid"></div>
+    </aside>
+
+    <!-- Bottom-Left Webcam PiP -->
+    <div id="webcam-wrapper" class="hidden">
+      <div id="webcam-card" class="hidden">
+        <video id="webcam-video" playsinline muted></video>
+        <canvas id="seal-overlay" width="320" height="240"></canvas>
+        <div id="cam-status-badge" class="cam-badge">等待结印</div>
+        <button id="close-cam-btn" class="cam-close" title="关闭摄像头 (C)">×</button>
+      </div>
+      <button id="enable-cam-btn" class="cam-pill">📷 开启结印摄像头 [C]</button>
+    </div>
+
+    <!-- Bottom-Center 6-Jutsu Selector Bar -->
+    <div id="jutsu-hud" class="hidden">
+      <div id="jutsu-bar"></div>
+      <div class="hud-hints">
+        <span><kbd>Q</kbd>/<kbd>E</kbd> 切换忍术</span>
+        <span><kbd>Space</kbd> 演示结印</span>
+        <span><kbd>V</kbd> 切换视角（滚轮缩放 / 右键环绕鸣人）</span>
+        <span><kbd>1</kbd>-<kbd>9</kbd><kbd>0</kbd><kbd>-</kbd><kbd>=</kbd><kbd>M</kbd> 手动结印</span>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden"></div>
+
+    <!-- Start Overlay -->
+    <div id="start-overlay">
+      <div class="start-card">
+        <div class="konoha-crest">火 · 水 · 印</div>
+        <h1>忍法帖 · 结印之阵</h1>
+        <p class="tagline">
+          在木叶修行峡谷中，通过摄像头实时识别十二地支手印，连续结印发动水遁与火遁忍术。
+        </p>
+
+        <div class="gesture-legend">
+          <div class="legend-item">
+            <img src="/seals/snake.jpg" alt="巳印" />
+            <div><strong>对准镜头结印</strong><br />比出提示手印保持约 0.25 秒即可锁定</div>
+          </div>
+          <div class="legend-item">
+            <img src="/seals/tiger.jpg" alt="寅印" />
+            <div><strong>连印爆发忍术</strong><br />支持豪火球、凤仙花、龙火、水乱波、水鲛弹、水龙弹</div>
+          </div>
+          <div class="legend-item">
+            <img src="/seals/gassho.jpg" alt="合掌" />
+            <div><strong>合掌或键鼠辅助</strong><br />合掌清空误印；无摄像头也可点击图鉴或按键体验</div>
+          </div>
+        </div>
+
+        <div class="start-actions">
+          <button id="start-webcam-btn" class="btn-primary">开启摄像头结印游玩</button>
+          <button id="start-manual-btn" class="btn-secondary">使用键鼠练习模式</button>
+        </div>
+        <p class="hint-foot">首次开启摄像头会本地加载 3.5MB 手印识别模型（无需上传视频，全程浏览器本地推理 · 请将双手置于胸前完整入镜）</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

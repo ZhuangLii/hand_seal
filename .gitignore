@@ -1,0 +1,34 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Auto-generated ONNX Runtime WASM copies (populated by `npm install` postinstall)
+public/ort/
+
+# Secrets & environment variables
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*secret*
+*credential*
+
+# Personal recordings, videos & audio exports (privacy guard)
+*.mov
+*.mp4
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.srt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
