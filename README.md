@@ -37,6 +37,17 @@ npm run dev
 
 `npm install` 会自动通过 `scripts/copy-ort-wasm.mjs` 将 `onnxruntime-web` 的 WASM 运行时复制到 `public/ort/`，无需手动配置。
 
+## 打包 Windows 独立安装包（.exe）
+
+项目内置 Electron + NSIS 桌面打包配置（通过 `127.0.0.1` 本地安全服务自动放行摄像头权限，无需用户安装 Node.js 或配置浏览器）：
+
+```bash
+npm install
+npm run dist:win
+```
+
+安装包将输出至 `release/Naruto-HandSeal-Setup-1.0.0-x64.exe`。仓库同时配置了 `.github/workflows/build-windows.yml`，在 GitHub Actions 页面点击 **Run workflow** 或推送 `v*` 标签即可由原生 Windows Runner 自动构建。
+
 ## 操作快捷键
 
 | 按键 / 操作 | 功能 |

@@ -11,11 +11,16 @@ if (!fs.existsSync(srcDir)) {
   process.exit(0);
 }
 
+fs.rmSync(dstDir, { recursive: true, force: true });
 fs.mkdirSync(dstDir, { recursive: true });
+
+// Only copy the exact SIMD WASM runtime used by `onnxruntime-web/wasm` (saves ~72 MB!)
+const needed = ['ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm'];
 let copied = 0;
-for (const entry of fs.readdirSync(srcDir)) {
-  if (/^ort-wasm-simd-threaded.*\.(wasm|mjs)$/.test(entry)) {
-    fs.copyFileSync(path.join(srcDir, entry), path.join(dstDir, entry));
+for (const file of needed) {
+  const src = path.join(srcDir, file);
+  if (fs.existsSync(src)) {
+    fs.copyFileSync(src, path.join(dstDir, file));
     copied++;
   }
 }

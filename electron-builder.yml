@@ -1,0 +1,40 @@
+appId: com.zhuanglii.narutohandseal
+productName: Naruto Hand Seal
+copyright: Copyright © 2026 ZhuangLii
+directories:
+  output: release
+  buildResources: build
+asar: true
+asarUnpack:
+  - "dist/models/**"
+  - "dist/ort/**"
+files:
+  - "electron/main.cjs"
+  - "build/icon.png"
+  - "build/icon.ico"
+  - "dist/**/*"
+  - "!dist/ort/*asyncify*"
+  - "!dist/ort/*jsep*"
+  - "!dist/ort/*jspi*"
+  - "!dist/assets/ort-wasm-*.wasm"
+  - "!node_modules/**/*"
+  - "package.json"
+npmRebuild: false
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  signExecutable: false
+  artifactName: "Naruto-HandSeal-Setup-${version}-x64.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "忍法帖 结印之阵"
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  unicode: true
